@@ -3,29 +3,115 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio | Home</title>
+    <title>Welcome to Chin's Life! ✨</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="about.html">About Me</a>
-            <a href="projects.html">Projects</a>
-            <a href="contact.html">Contact</a>
-        </nav>
-    </header>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About Me</a>
+        <a href="#projects">Gallery</a>
+        <a href="#contact">Socials</a>
+    </nav>
 
     <main>
-        <section>
-            <h1>Welcome to My Digital Portfolio</h1>
-            <p>Hi! I am Renelyn. This website serves as a collection of my academic journey and professional projects.</p>
-            <p>The purpose of this site is to demonstrate my skills in web development and design.</p>
+        <!-- HOME SECTION -->
+        <section id="home">
+            <h1>Welcome to Chin's life! ❤️</h1>
+            <p>Know more amazing things about me!</p>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about">
+            <h2>About Me</h2>
+            <img src="Profile.jpeg" alt="Chin" class="profile-img">
+            <p>18 | Honor Student | Matcha Enthusiast 🍵
+Blending academic excellence with a passion for style. When I’m not hitting the books, you’ll find me experimenting with makeup looks, curated outfits, or managing my online shop. Living life one latte and one sale at a time. ✨</p>
+        </section>
+
+        <!-- GALLERY SECTION -->
+        <section id="projects">
+            <h2>My Gallery</h2>
+            <p style="font-size: 0.7rem; color: #d67d94; margin-bottom: 10px;">✨ Tap to expand ✨</p>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="love.jpg" class="expandable" alt="Photo 1"><p>Love of My Life</p></div>
+                <div class="gallery-item"><img src="dagat.jpg" class="expandable" alt="Photo 2"><p>Family Adventure</p></div>
+                <div class="gallery-item"><img src="minds.jpg" class="expandable" alt="Photo 3"><p>Ang Timon: Team On!</p></div>
+                <div class="gallery-item"><img src="stewardship.jpg" class="expandable" alt="Photo 4"><p>Homies</p></div>
+            </div>
+
+            <h3 style="margin-top:40px;">Current Skills</h3>
+            <table>
+                <tr><th>Skill</th><th>Vibe</th></tr>
+                <tr><td>Playing Arnis</td><td>✨✨✨✨</td></tr>
+                <tr><td>Playing Volleyball</td><td>✨✨✨✨✨</td></tr>
+                <tr><td>Playing Billiards</td><td>✨✨✨</td></tr>
+            </table>
+        </section>
+
+        <!-- SOCIALS SECTION -->
+        <section id="contact">
+            <h2>Connect with Me 💌</h2>
+            <div class="qr-container">
+                <div class="qr-card">
+                    <img src="Instagram.jpg" alt="IG">
+                    <p>Instagram</p>
+                    <a href="https://www.instagram.com/chinxleyy?igsh=MXNzdHVydnV4M2tzaQ==" target="_blank" class="social-btn">Follow Me ✨</a>
+                </div>
+                <div class="qr-card">
+                    <img src="Tiktok.jpg" alt="TikTok">
+                    <p>TikTok</p>
+                    <a href="https://www.tiktok.com/@abcchin_?_r=1&_t=ZS-94bPgvh2dfA" target="_blank" class="social-btn">Follow Me ✨</a>
+                </div>
+            </div>
         </section>
     </main>
 
-    <footer>
-        <p>&copy; 2026 My Digital Portfolio</p>
+    <!-- Modal for Expanded Photos -->
+    <div id="photoModal" class="modal">
+        <span class="close-btn">&times;</span>
+        <img class="modal-content" id="fullPhoto">
+    </div>
+
+    <footer style="text-align: center; padding: 20px; color: #d67d94; font-size: 0.8rem;">
+        &copy; 2026 Chin's Life ✨
     </footer>
+
+    <script>
+        // SPARKLE CURSOR
+        document.addEventListener('mousemove', function(e) {
+            const sparkle = document.createElement('div');
+            sparkle.innerHTML = '✨';
+            sparkle.style.position = 'fixed';
+            sparkle.style.left = e.clientX + 'px';
+            sparkle.style.top = e.clientY + 'px';
+            sparkle.style.fontSize = Math.random() * 15 + 10 + 'px';
+            sparkle.style.pointerEvents = 'none';
+            sparkle.style.transition = 'transform 1s, opacity 1s';
+            sparkle.style.zIndex = '9999';
+            document.body.appendChild(sparkle);
+            setTimeout(() => {
+                sparkle.style.transform = `translateY(25px) scale(0.5)`;
+                sparkle.style.opacity = '0';
+            }, 50);
+            setTimeout(() => { sparkle.remove(); }, 1000);
+        });
+
+        // LIGHTBOX SCRIPT
+        const modal = document.getElementById("photoModal");
+        const modalImg = document.getElementById("fullPhoto");
+        const closeBtn = document.querySelector(".close-btn");
+
+        document.querySelectorAll('.expandable').forEach(img => {
+            img.onclick = function() {
+                modal.style.display = "flex";
+                modalImg.src = this.src;
+            }
+        });
+
+        closeBtn.onclick = () => modal.style.display = "none";
+        modal.onclick = (e) => { if(e.target !== modalImg) modal.style.display = "none"; }
+    </script>
 </body>
 </html>
